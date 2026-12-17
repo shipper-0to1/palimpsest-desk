@@ -1,0 +1,210 @@
+@import "@fontsource/fraunces/latin-400.css";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/fraunces/latin-400-italic.css";
+@import "@fontsource/fraunces/latin-600-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Fraunces", "Iowan Old Style", Palatino, serif;
+
+  --color-desk: #241f1b;
+  --color-bone: #f3eee4;
+  --color-vellum: #e7decc;
+  --color-ink: #1c1612;
+  --color-iron: #4a3f36;
+  --color-umber: #5c4638;
+  --color-faded: #8d7d6b;
+  --color-rule: #d4c8b4;
+  --color-wax: #8e3222;
+  --color-wax-deep: #6a2418;
+
+  --text-leaf: 1.2rem;
+  --text-leaf--line-height: 1.7;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.45;
+
+  --shadow-sheet: 0 28px 70px rgb(0 0 0 / 0.35);
+  --shadow-seal: 0 6px 0 var(--color-wax-deep);
+  --radius-sheet: 2px;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-desk);
+    color: var(--color-bone);
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wax);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-wax) 32%, var(--color-vellum));
+    color: var(--color-ink);
+  }
+}
+
+.sheet {
+  background: var(--color-vellum);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-sheet);
+  border-radius: var(--radius-sheet);
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .sheet {
+    padding: 2.5rem 2.75rem 2rem;
+  }
+}
+
+.fiber {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+}
+
+.manuscript {
+  width: 100%;
+  min-height: 24rem;
+  resize: vertical;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-leaf);
+  line-height: var(--text-leaf--line-height);
+  text-wrap: pretty;
+}
+
+.manuscript:focus-visible {
+  outline: none;
+}
+
+.manuscript::placeholder {
+  color: var(--color-faded);
+  font-style: italic;
+}
+
+.seal {
+  display: flex;
+  width: 5.5rem;
+  height: 5.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-wax-deep);
+  background: radial-gradient(
+    circle at 40% 35%,
+    color-mix(in oklab, var(--color-wax) 72%, white),
+    var(--color-wax) 55%,
+    var(--color-wax-deep)
+  );
+  color: var(--color-bone);
+  box-shadow: var(--shadow-seal);
+}
+
+.seal:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.seal:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--color-wax-deep);
+}
+
+.seal:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+.word {
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  padding: 0.15rem 0.05rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.word:hover {
+  background: color-mix(in oklab, var(--color-wax) 14%, transparent);
+}
+
+.word[data-hot="true"] {
+  background: color-mix(in oklab, var(--color-wax) 28%, transparent);
+}
+
+.lamp {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  accent-color: var(--color-wax);
+}
+
+.lamp:focus-visible {
+  outline: none;
+}
+
+.lamp::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--color-iron);
+}
+
+.lamp::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: -0.65rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-vellum);
+  background: var(--color-wax);
+  box-shadow: 0 0 0 1px var(--color-wax-deep);
+}
+
+.lamp::-moz-range-track {
+  height: 1px;
+  background: var(--color-iron);
+  border: 0;
+}
+
+.lamp::-moz-range-thumb {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-vellum);
+  background: var(--color-wax);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal,
+  .seal:not(:disabled):hover,
+  .seal:not(:disabled):active {
+    transform: none;
+    transition: none;
+  }
+}
